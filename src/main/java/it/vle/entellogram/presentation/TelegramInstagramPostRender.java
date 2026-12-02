@@ -1,7 +1,7 @@
 package it.vle.entellogram.presentation;
 
-import it.vle.entellocore.model.ExtractedPost;
-import it.vle.entellocore.model.ExtractedPostInstagram;
+import it.vle.entellocore.model.post.ExtractedPost;
+import it.vle.entellocore.model.post.ExtractedPostInstagram;
 
 public final class TelegramInstagramPostRender implements TelegramPostRenderer {
     @Override public boolean supports(ExtractedPost post) {

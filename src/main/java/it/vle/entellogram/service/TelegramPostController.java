@@ -1,6 +1,6 @@
 package it.vle.entellogram.service;
 
-import it.vle.entellocore.model.ExtractedPost;
+import it.vle.entellocore.model.post.ExtractedPost;
 import it.vle.entellocore.model.TextExtractionOutcome;
 import it.vle.entellocore.service.ContentExtractionEngine;
 import it.vle.entellogram.presentation.TelegramMessageFormatter;

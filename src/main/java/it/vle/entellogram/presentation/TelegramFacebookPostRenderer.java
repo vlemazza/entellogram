@@ -1,7 +1,7 @@
 package it.vle.entellogram.presentation;
 
-import it.vle.entellocore.model.ExtractedPost;
-import it.vle.entellocore.model.ExtractedPostFacebook;
+import it.vle.entellocore.model.post.ExtractedPost;
+import it.vle.entellocore.model.post.ExtractedPostFacebook;
 
 /** Facebook-specific message composition. */
 public final class TelegramFacebookPostRenderer implements TelegramPostRenderer {
