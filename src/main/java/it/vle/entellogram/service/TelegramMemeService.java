@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import java.util.regex.Pattern;
 
 public final class TelegramMemeService {
 
@@ -53,10 +54,14 @@ public final class TelegramMemeService {
             return false;
         }
 
-        String normalizedInput = input.toLowerCase(Locale.ROOT);
         Meme meme = memes.stream()
                 .filter(candidate -> candidate.triggers().stream()
-                        .anyMatch(trigger -> normalizedInput.contains(trigger)))
+                        .anyMatch(trigger -> Pattern.compile(
+                                "(?<![\\p{L}\\p{N}_()])"
+                                        + Pattern.quote(trigger)
+                                        + "(?![\\p{L}\\p{N}_()])",
+                                Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE
+                        ).matcher(input).find()))
                 .findFirst()
                 .orElse(null);
         if (meme == null) {
