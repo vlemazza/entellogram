@@ -25,6 +25,8 @@ public final class TelegramTwitterPostRenderer implements TelegramPostRenderer {
     }
 
     private String value(String label, String value) {
-        return value == null || value.isBlank() ? null : label + ": " + value;
+        return value == null || value.isBlank() || value.equalsIgnoreCase("null")
+                ? null
+                : label + ": " + value;
     }
 }
